@@ -1,0 +1,6 @@
+{
+  "name": "Vice Mile — Rookie to Rich",
+  "description": "A 2D street hustle arcade and live market trading game. Dodge patrol cruisers, collect street cash, flip deals, upgrade your ride, and build passive income from Rookie to Vice Mogul.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

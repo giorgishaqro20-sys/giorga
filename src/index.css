@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #A3FF12;
+  --color-on-primary: #0D0E10;
+  --color-primary-container: #2F4F00;
+  --color-on-primary-container: #D2FF9A;
+  --color-secondary: #F5F3EE;
+  --color-on-secondary: #0D0E10;
+  --color-surface: #0D0E10;
+  --color-surface-container-low: #141619;
+  --color-surface-container: #1B1E23;
+  --color-surface-container-high: #252930;
+  --color-on-surface: #F5F3EE;
+  --color-on-surface-variant: #9CA0A8;
+  --color-outline: #3A3F47;
+  --color-outline-variant: #252930;
+  --color-mint: #D8F3DC;
+  --color-amber: #FFE5B4;
+  --color-lilac: #E0C3FC;
+  --color-sky: #BDE0FE;
+  --color-on-pastel: #0D0E10;
+  --color-error: #FF5449;
+  --color-on-error: #0D0E10;
+  --color-success: #A3FF12;
+  --color-on-success: #0D0E10;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 12px;
+  --radius-lg: 20px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+  --spacing-page-margin: 20px;
+
+  --font-display: "Pixelify Sans", sans-serif;
+  --font-headline: "Pixelify Sans", sans-serif;
+  --font-title: "Archivo", sans-serif;
+  --font-body: "Archivo", sans-serif;
+  --font-label: "Doto", sans-serif;
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: 48px;
+    line-height: 52px;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+  }
+  .text-display-lg-mobile {
+    font-size: 32px;
+    line-height: 36px;
+    letter-spacing: -0.25px;
+    font-weight: 700;
+  }
+  .text-headline-lg {
+    font-size: 32px;
+    line-height: 36px;
+    letter-spacing: -0.25px;
+    font-weight: 700;
+  }
+  .text-headline-md {
+    font-size: 24px;
+    line-height: 28px;
+    letter-spacing: 0px;
+    font-weight: 700;
+  }
+  .text-title-lg {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0.2px;
+    font-weight: 700;
+  }
+  .text-title-md {
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: 0.2px;
+    font-weight: 700;
+  }
+  .text-body-md {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.1px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.4px;
+    font-weight: 700;
+  }
+  .text-label-sm {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+canvas {
+  image-rendering: pixelated;
+}

@@ -1,0 +1,815 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vice Mile — Rookie to Rich</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82c4c54c9a72eacd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A3FF12',
+        'on-primary': '#0D0E10',
+        'primary-container': '#2F4F00',
+        'on-primary-container': '#D2FF9A',
+        'secondary': '#F5F3EE',
+        'on-secondary': '#0D0E10',
+        'surface': '#0D0E10',
+        'surface-container-low': '#141619',
+        'surface-container': '#1B1E23',
+        'surface-container-high': '#252930',
+        'on-surface': '#F5F3EE',
+        'on-surface-variant': '#9CA0A8',
+        'outline': '#3A3F47',
+        'outline-variant': '#252930',
+        'mint': '#D8F3DC',
+        'amber': '#FFE5B4',
+        'lilac': '#E0C3FC',
+        'sky': '#BDE0FE',
+        'on-pastel': '#0D0E10',
+        'error': '#FF5449',
+        'on-error': '#0D0E10',
+        'success': '#A3FF12',
+        'on-success': '#0D0E10',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Pixelify Sans"', 'sans-serif'],
+        'headline': ['"Pixelify Sans"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Archivo"', 'sans-serif'],
+        'label': ['"Doto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&amp;family=Doto:wght@600;700&amp;family=Pixelify+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    canvas { image-rendering: pixelated; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen bg-surface text-on-surface flex flex-col gap-gutter-sm p-gutter-md max-w-7xl mx-auto">
+
+    <!-- TOP HUD BAR -->
+    <header class="bg-surface-container rounded-lg px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary/15 text-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">$</span>
+          </span>
+          <h1 class="font-headline text-headline-md text-primary tracking-tight" data-design-text-token="headline-md">VICE MILE</h1>
+        </div>
+        <span id="hud-rank-pill" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm uppercase whitespace-nowrap">
+          <span data-design-text-token="label-sm">ROOKIE</span>
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Cash</span>
+          <span id="hud-cash" class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">$450</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Net Worth</span>
+          <span id="hud-networth" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$450</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Passive / Sec</span>
+          <span id="hud-passive" class="font-label text-label-lg text-mint tabular-nums" data-design-text-token="label-lg">+$0/s</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="btn-pause" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pause or resume driving" class="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container-high text-on-surface transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span id="pause-icon" class="material-symbols-outlined">pause</span>
+        </button>
+        <button id="btn-reset" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-sm uppercase transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary">
+          <span data-design-text-token="label-sm">New Run</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- UPPER SPLIT: 2D PLAYABLE GAME STAGE (LEFT) + CAR & RANK SUMMARY (RIGHT) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm items-stretch">
+
+      <!-- LEFT: 2D STREET HUSTLE GAME CANVAS -->
+      <section class="lg:col-span-7 bg-surface-container rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Live street run" class="inline-block w-2.5 h-2.5 rounded-full bg-primary"></span>
+            <h2 class="font-title text-title-md text-on-surface uppercase" data-design-text-token="title-md">Sunset Strip — 2D Street Run</h2>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="hud-combo" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary font-label text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">1.0x Hustle</span>
+            <span id="hud-speed" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface font-label text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">62 MPH</span>
+          </div>
+        </div>
+
+        <!-- PLAYABLE HTML5 2D CANVAS -->
+        <div class="relative w-full rounded bg-surface-container-low overflow-hidden">
+          <canvas id="game-canvas" width="720" height="360" class="w-full h-auto block"></canvas>
+          <div id="pause-overlay" hidden class="absolute inset-0 bg-surface bg-opacity-90 flex flex-col items-center justify-center gap-gutter-md p-gutter-lg">
+            <p class="font-headline text-headline-lg text-primary uppercase" data-design-text-token="headline-lg">Run Paused</p>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Trade deals or upgrade your car, then hit Resume.</p>
+            <button id="btn-resume-overlay" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Resume Drive</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ON-SCREEN ARCADE CONTROLS + KEYCAP HINTS -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="ctrl-up" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-sm uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+              <span data-design-text-token="label-sm">Lane Up</span>
+            </button>
+            <button id="ctrl-down" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-sm uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+              <span data-design-text-token="label-sm">Lane Down</span>
+            </button>
+            <button id="ctrl-boost" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg uppercase transition-colors duration-state-change hover:bg-secondary hover:text-on-secondary">
+              <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-lg">Nitro Boost</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <span class="inline-flex items-center justify-center min-w-7 h-7 px-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">W</span>
+            <span class="inline-flex items-center justify-center min-w-7 h-7 px-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">S</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Steer</span>
+            <span class="inline-flex items-center justify-center px-gutter-sm h-7 rounded-sm bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">SPACE</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Nitro</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: GETTING RICH PROGRESSION + ACTIVE RIDE + LIVE FEED -->
+      <aside class="lg:col-span-5 flex flex-col gap-gutter-sm">
+
+        <!-- GETTING RICH RANK CARD -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="filled" class="rounded-lg bg-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Getting Rich</span>
+            <span id="rank-next-label" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Next: $2,500</span>
+          </div>
+          <h2 id="rank-title" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface uppercase" data-design-text-token="display-lg">ROOKIE</h2>
+          <div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden">
+            <div id="rank-progress-bar" class="h-full bg-primary transition-colors duration-state-change" style="width: 18%;"></div>
+          </div>
+          <p id="rank-subtitle" class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Collect street cash and flip deals to hit $2,500 net worth for Street Hustler status.
+          </p>
+        </article>
+
+        <!-- ACTIVE RIDE SUMMARY -->
+        <article class="rounded-lg bg-surface-container p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Current Ride</span>
+            <h3 id="active-car-name" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Rusty Beater</h3>
+            <p id="active-car-perk" class="font-body text-body-sm text-primary" data-design-text-token="body-sm">1.0x Cash Value • 62 MPH</p>
+          </div>
+          <div class="rounded bg-surface-container-high px-gutter-md py-gutter-sm flex flex-col items-end">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Cash Grabbed</span>
+            <span id="stat-collected" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$0</span>
+          </div>
+        </article>
+
+        <!-- LIVE STREET HUSTLE LOG -->
+        <article class="rounded-lg bg-surface-container p-gutter-md flex-1 flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-on-surface uppercase" data-design-text-token="title-md">Street Wire</h3>
+            <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Live Log</span>
+          </div>
+          <ul id="hustle-log" class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+            <li class="text-primary" data-design-text-token="body-sm">• Hit Sunset Strip with $450. Grab cash &amp; dodge patrol cruisers.</li>
+            <li data-design-text-token="body-sm">• Market prices shift every 6 seconds — buy low, sell high.</li>
+            <li data-design-text-token="body-sm">• Upgrade your ride in the Garage to multiply street cash.</li>
+          </ul>
+        </article>
+
+      </aside>
+    </main>
+
+    <!-- MARKET TICKER / FILTER RAIL -->
+    <section class="rounded bg-surface-container-high px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary/15 text-primary font-label text-label-sm uppercase" data-design-text-token="label-sm">Market Live</span>
+        <span id="market-tick-timer" class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">NEXT PRICE TICK: 6s</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Portfolio Value:</span>
+        <span id="portfolio-value" class="font-label text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">$0</span>
+        <button id="btn-sell-all" type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-sm uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Liquidize All</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- LOWER 3-COLUMN CONSOLE MATRIX: TRADING | GARAGE & CARS | RICH LIFESTYLE -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-sm items-stretch">
+
+      <!-- COLUMN 1: STREET TRADING -->
+      <div class="bg-surface-container rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between pb-gutter-xs">
+          <h2 class="font-headline text-headline-md text-primary uppercase" data-design-text-token="headline-md">Street Trading</h2>
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Flip Deals</span>
+        </header>
+        <div id="trading-list" class="flex flex-col gap-gutter-sm">
+          <!-- Rendered by JS using card-action pastel pattern -->
+        </div>
+      </div>
+
+      <!-- COLUMN 2: GARAGE & CARS -->
+      <div class="bg-surface-container rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between pb-gutter-xs">
+          <h2 class="font-headline text-headline-md text-primary uppercase" data-design-text-token="headline-md">Garage &amp; Cars</h2>
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Multipliers</span>
+        </header>
+        <div id="garage-list" class="flex flex-col gap-gutter-sm">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- COLUMN 3: RICH LIFESTYLE -->
+      <div class="bg-surface-container rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between pb-gutter-xs">
+          <h2 class="font-headline text-headline-md text-primary uppercase" data-design-text-token="headline-md">Rich Lifestyle</h2>
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Passive Cash</span>
+        </header>
+        <div id="lifestyle-list" class="flex flex-col gap-gutter-sm">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface-container-low rounded px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+      <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">VICE MILE // ROOKIE TO RICH 2D EDITION</span>
+      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Drive with W/S or Arrow Keys • Space for Nitro • Trade &amp; Upgrade to reach Vice Mogul ($50,000)</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const RANKS = [
+        { name: 'ROOKIE', min: 0, next: 2500, desc: 'Collect street cash and flip deals to hit $2,500 net worth.' },
+        { name: 'STREET HUSTLER', min: 2500, next: 12000, desc: 'You run the block. Flip luxury watches and upgrade your ride.' },
+        { name: 'HIGH ROLLER', min: 12000, next: 50000, desc: 'Penthouse money. Lock in passive income to hit Vice Mogul.' },
+        { name: 'VICE MOGUL', min: 50000, next: 100000, desc: 'King of Sunset Strip. Own the skyline and stack endless cash.' }
+      ];
+
+      const INITIAL_DEALS = [
+        { id: 'sneakers', name: 'Retro Sneakers', bg: 'bg-mint', base: 220, min: 140, max: 380, price: 210, prev: 195, owned: 0 },
+        { id: 'crypto', name: 'Street Coin', bg: 'bg-amber', base: 850, min: 520, max: 1450, price: 780, prev: 810, owned: 0 },
+        { id: 'watches', name: 'Gold Chronos', bg: 'bg-lilac', base: 2800, min: 1900, max: 4600, price: 2650, prev: 2500, owned: 0 }
+      ];
+
+      const CARS = [
+        { id: 'beater', name: 'Rusty Beater', price: 0, mult: 1.0, speed: 62, color: '#8E9196', accent: '#F5F3EE', perk: '1.0x Cash • 62 MPH' },
+        { id: 'muscle', name: 'Muscle Coupe', price: 1800, mult: 1.8, speed: 88, color: '#FF5449', accent: '#FFE5B4', perk: '1.8x Cash • 88 MPH' },
+        { id: 'supercar', name: 'Golden Supercar', price: 12000, mult: 3.5, speed: 124, color: '#A3FF12', accent: '#F5F3EE', perk: '3.5x Cash • 124 MPH' }
+      ];
+
+      const LIFESTYLE = [
+        { id: 'bodega', name: 'Corner Bodega', price: 1200, income: 15, owned: 0, bg: 'bg-sky' },
+        { id: 'penthouse', name: 'Downtown Penthouse', price: 8500, income: 110, owned: 0, bg: 'bg-mint' },
+        { id: 'yacht', name: 'Private Superyacht', price: 32000, income: 480, owned: 0, bg: 'bg-amber' }
+      ];
+
+      let state = {
+        cash: 450,
+        collected: 0,
+        activeCar: 'beater',
+        ownedCars: ['beater'],
+        deals: INITIAL_DEALS.map(d => ({ ...d })),
+        lifestyle: LIFESTYLE.map(l => ({ ...l })),
+        tickCountdown: 6,
+        paused: false,
+        logs: [
+          'Hit Sunset Strip with $450. Grab cash & dodge patrol cruisers.',
+          'Market prices shift every 6 seconds — buy low, sell high.',
+          'Upgrade your ride in the Garage to multiply street cash.'
+        ]
+      };
+
+      const fmt = (n) => '$' + Math.floor(n).toLocaleString('en-US');
+
+      function getCar() {
+        return CARS.find(c => c.id === state.activeCar) || CARS[0];
+      }
+
+      function getPassivePerSec() {
+        return state.lifestyle.reduce((sum, item) => sum + item.owned * item.income, 0);
+      }
+
+      function getPortfolioValue() {
+        return state.deals.reduce((sum, d) => sum + d.owned * d.price, 0);
+      }
+
+      function getNetWorth() {
+        const carVal = state.ownedCars.reduce((s, id) => s + (CARS.find(c => c.id === id)?.price || 0), 0);
+        const lifeVal = state.lifestyle.reduce((s, l) => s + l.owned * l.price, 0);
+        return state.cash + getPortfolioValue() + carVal + lifeVal;
+      }
+
+      function addLog(msg) {
+        state.logs.unshift(msg);
+        if (state.logs.length > 4) state.logs.pop();
+        renderLog();
+      }
+
+      function renderLog() {
+        const ul = document.getElementById('hustle-log');
+        ul.innerHTML = state.logs.map((msg, i) =>
+          `<li class="${i === 0 ? 'text-primary' : ''}" data-design-text-token="body-sm">• ${msg}</li>`
+        ).join('');
+      }
+
+      function renderHUD() {
+        const nw = getNetWorth();
+        const passive = getPassivePerSec();
+        const car = getCar();
+        document.getElementById('hud-cash').textContent = fmt(state.cash);
+        document.getElementById('hud-networth').textContent = fmt(nw);
+        document.getElementById('hud-passive').textContent = `+${fmt(passive)}/s`;
+        document.getElementById('portfolio-value').textContent = fmt(getPortfolioValue());
+        document.getElementById('stat-collected').textContent = fmt(state.collected);
+        document.getElementById('active-car-name').textContent = car.name;
+        document.getElementById('active-car-perk').textContent = car.perk;
+        document.getElementById('hud-combo').textContent = `${car.mult.toFixed(1)}x Hustle`;
+        document.getElementById('hud-speed').textContent = `${boostTimer > 0 ? Math.round(car.speed * 1.45) : car.speed} MPH`;
+
+        let rank = RANKS[0];
+        for (const r of RANKS) {
+          if (nw >= r.min) rank = r;
+        }
+        document.getElementById('rank-title').textContent = rank.name;
+        document.getElementById('hud-rank-pill').querySelector('span').textContent = rank.name;
+        document.getElementById('rank-next-label').textContent = `Next: ${fmt(rank.next)}`;
+        document.getElementById('rank-subtitle').textContent = rank.desc;
+        const pct = Math.min(100, Math.max(4, Math.round(((nw - rank.min) / (rank.next - rank.min)) * 100)));
+        document.getElementById('rank-progress-bar').style.width = pct + '%';
+      }
+
+      function renderTrading() {
+        const el = document.getElementById('trading-list');
+        el.innerHTML = state.deals.map(d => {
+          const diff = Math.round(((d.price - d.prev) / d.prev) * 100);
+          const sign = diff >= 0 ? '+' : '';
+          const canBuy = state.cash >= d.price;
+          const canSell = d.owned > 0;
+          return `
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded ${d.bg} text-on-pastel p-gutter-md flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-pastel" data-design-text-token="title-md">${d.name}</h3>
+                <span class="font-label text-label-lg text-on-pastel tabular-nums" data-design-text-token="label-lg">${fmt(d.price)}</span>
+              </header>
+              <div class="flex items-center justify-between">
+                <p class="font-body text-body-sm text-on-pastel" data-design-text-token="body-sm">Owned: <strong class="tabular-nums">${d.owned}</strong></p>
+                <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface text-on-surface tabular-nums" data-design-text-token="label-sm">${sign}${diff}%</span>
+              </div>
+              <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+                <button data-buy-deal="${d.id}" ${canBuy ? '' : 'disabled'} type="button" class="flex-1 py-gutter-xs px-gutter-sm rounded-sm bg-surface text-on-surface font-label text-label-sm uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change disabled:opacity-40 disabled:pointer-events-none">
+                  <span data-design-text-token="label-sm">Buy</span>
+                </button>
+                <button data-sell-deal="${d.id}" ${canSell ? '' : 'disabled'} type="button" class="flex-1 py-gutter-xs px-gutter-sm rounded-sm bg-surface-container-high text-on-surface font-label text-label-sm uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change disabled:opacity-40 disabled:pointer-events-none">
+                  <span data-design-text-token="label-sm">Sell</span>
+                </button>
+              </footer>
+            </article>
+          `;
+        }).join('');
+
+        el.querySelectorAll('[data-buy-deal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const deal = state.deals.find(x => x.id === btn.dataset.buyDeal);
+            if (deal && state.cash >= deal.price) {
+              state.cash -= deal.price;
+              deal.owned += 1;
+              addLog(`Bought 1 ${deal.name} for ${fmt(deal.price)}.`);
+              renderAll();
+            }
+          });
+        });
+
+        el.querySelectorAll('[data-sell-deal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const deal = state.deals.find(x => x.id === btn.dataset.sellDeal);
+            if (deal && deal.owned > 0) {
+              state.cash += deal.price;
+              deal.owned -= 1;
+              addLog(`Sold 1 ${deal.name} for ${fmt(deal.price)}.`);
+              renderAll();
+            }
+          });
+        });
+      }
+
+      function renderGarage() {
+        const el = document.getElementById('garage-list');
+        el.innerHTML = CARS.map(c => {
+          const owned = state.ownedCars.includes(c.id);
+          const equipped = state.activeCar === c.id;
+          const canBuy = !owned && state.cash >= c.price;
+          let btnLabel = equipped ? 'Equipped' : (owned ? 'Drive' : `Buy ${fmt(c.price)}`);
+          let btnClass = equipped
+            ? 'bg-primary text-on-primary'
+            : (owned || canBuy ? 'bg-secondary text-on-secondary hover:bg-primary hover:text-on-primary' : 'bg-surface-container text-on-surface-variant opacity-50 pointer-events-none');
+          return `
+            <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded bg-surface-container-high p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">${c.name}</h3>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">${c.price === 0 ? 'Starter' : fmt(c.price)}</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">${c.perk}</p>
+              <button data-car-action="${c.id}" type="button" class="w-full py-gutter-xs px-gutter-sm rounded-sm font-label text-label-sm uppercase transition-colors duration-state-change ${btnClass}">
+                <span data-design-text-token="label-sm">${btnLabel}</span>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        el.querySelectorAll('[data-car-action]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const car = CARS.find(c => c.id === btn.dataset.carAction);
+            if (!car) return;
+            if (state.ownedCars.includes(car.id)) {
+              state.activeCar = car.id;
+              addLog(`Switched ride to ${car.name}.`);
+              renderAll();
+            } else if (state.cash >= car.price) {
+              state.cash -= car.price;
+              state.ownedCars.push(car.id);
+              state.activeCar = car.id;
+              addLog(`Unlocked & equipped ${car.name} (${car.mult}x cash)!`);
+              renderAll();
+            }
+          });
+        });
+      }
+
+      function renderLifestyle() {
+        const el = document.getElementById('lifestyle-list');
+        el.innerHTML = state.lifestyle.map(l => {
+          const canBuy = state.cash >= l.price;
+          return `
+            <article class="rounded ${l.bg} text-on-pastel p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-pastel" data-design-text-token="title-md">${l.name}</h3>
+                <span class="font-label text-label-lg text-on-pastel tabular-nums" data-design-text-token="label-lg">${fmt(l.price)}</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-pastel" data-design-text-token="body-sm">+${fmt(l.income)}/sec each</span>
+                <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface text-on-surface tabular-nums" data-design-text-token="label-sm">Owned: ${l.owned}</span>
+              </div>
+              <button data-buy-life="${l.id}" ${canBuy ? '' : 'disabled'} type="button" class="w-full py-gutter-xs px-gutter-sm rounded-sm bg-surface text-on-surface font-label text-label-sm uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change disabled:opacity-40 disabled:pointer-events-none">
+                <span data-design-text-token="label-sm">Acquire Asset</span>
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        el.querySelectorAll('[data-buy-life]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = state.lifestyle.find(l => l.id === btn.dataset.buyLife);
+            if (item && state.cash >= item.price) {
+              state.cash -= item.price;
+              item.owned += 1;
+              addLog(`Acquired ${item.name} (+${fmt(item.income)}/s passive).`);
+              renderAll();
+            }
+          });
+        });
+      }
+
+      function renderAll() {
+        renderHUD();
+        renderTrading();
+        renderGarage();
+        renderLifestyle();
+        renderLog();
+      }
+
+      // 2D STREET GAME ENGINE
+      const canvas = document.getElementById('game-canvas');
+      const ctx = canvas.getContext('2d');
+      const LANES = [180, 240, 300];
+      let playerLane = 1;
+      let playerY = LANES[1];
+      let boostTimer = 0;
+      let roadOffset = 0;
+      let spawnTimer = 0;
+      let entities = [];
+      let popups = [];
+
+      function spawnEntity() {
+        const lane = Math.floor(Math.random() * 3);
+        const roll = Math.random();
+        let type = 'cash';
+        if (roll < 0.28) type = 'cop';
+        else if (roll < 0.42) type = 'cone';
+        else if (roll > 0.90) type = 'briefcase';
+        entities.push({ x: canvas.width + 40, lane, y: LANES[lane], type, w: 34, h: 24 });
+      }
+
+      function drawSkyline() {
+        // Night sky
+        ctx.fillStyle = '#0D0E10';
+        ctx.fillRect(0, 0, canvas.width, 138);
+
+        // Distant pixel buildings
+        const bColors = ['#141619', '#1B1E23', '#252930'];
+        for (let i = 0; i < 14; i++) {
+          const bx = ((i * 75) - (roadOffset * 0.25) % 75 + 75) % (canvas.width + 150) - 75;
+          const bh = 42 + ((i * 37) % 58);
+          ctx.fillStyle = bColors[i % bColors.length];
+          ctx.fillRect(bx, 138 - bh, 58, bh);
+          // Acid & amber pixel windows
+          ctx.fillStyle = i % 3 === 0 ? '#A3FF12' : '#FFE5B4';
+          for (let wy = 138 - bh + 8; wy < 126; wy += 14) {
+            ctx.fillRect(bx + 10, wy, 6, 6);
+            ctx.fillRect(bx + 26, wy, 6, 6);
+            ctx.fillRect(bx + 42, wy, 6, 6);
+          }
+        }
+
+        // Sidewalk & curb
+        ctx.fillStyle = '#252930';
+        ctx.fillRect(0, 138, canvas.width, 14);
+        ctx.fillStyle = '#A3FF12';
+        ctx.fillRect(0, 150, canvas.width, 3);
+
+        // 3-lane asphalt road
+        ctx.fillStyle = '#141619';
+        ctx.fillRect(0, 153, canvas.width, 207);
+
+        // Dashed lane dividers
+        ctx.fillStyle = '#F5F3EE';
+        for (let x = -(roadOffset % 64); x < canvas.width; x += 64) {
+          ctx.fillRect(x, 210, 34, 4);
+          ctx.fillRect(x, 270, 34, 4);
+        }
+      }
+
+      function drawPlayerCar(x, y, car) {
+        // Shadow
+        ctx.fillStyle = '#0D0E10';
+        ctx.fillRect(x - 32, y + 10, 68, 12);
+
+        // Nitro flame
+        if (boostTimer > 0) {
+          ctx.fillStyle = '#A3FF12';
+          ctx.fillRect(x - 48, y - 4, 16, 10);
+          ctx.fillStyle = '#FFE5B4';
+          ctx.fillRect(x - 42, y - 2, 10, 6);
+        }
+
+        // Car body
+        ctx.fillStyle = car.color;
+        ctx.fillRect(x - 30, y - 12, 64, 22);
+        // Cabin
+        ctx.fillStyle = car.accent;
+        ctx.fillRect(x - 16, y - 22, 34, 12);
+        // Windshield
+        ctx.fillStyle = '#0D0E10';
+        ctx.fillRect(x - 10, y - 20, 22, 8);
+        // Wheels
+        ctx.fillStyle = '#0D0E10';
+        ctx.fillRect(x - 22, y + 6, 14, 10);
+        ctx.fillRect(x + 12, y + 6, 14, 10);
+        ctx.fillStyle = '#F5F3EE';
+        ctx.fillRect(x - 18, y + 9, 6, 4);
+        ctx.fillRect(x + 16, y + 9, 6, 4);
+      }
+
+      function drawEntity(e) {
+        if (e.type === 'cash') {
+          ctx.fillStyle = '#A3FF12';
+          ctx.fillRect(e.x - 14, e.y - 10, 28, 18);
+          ctx.fillStyle = '#0D0E10';
+          ctx.font = 'bold 14px Doto, monospace';
+          ctx.fillText('$', e.x - 5, e.y + 4);
+        } else if (e.type === 'briefcase') {
+          ctx.fillStyle = '#FFE5B4';
+          ctx.fillRect(e.x - 16, e.y - 12, 32, 22);
+          ctx.fillStyle = '#0D0E10';
+          ctx.fillRect(e.x - 6, e.y - 16, 12, 5);
+          ctx.font = 'bold 12px Doto, monospace';
+          ctx.fillText('$$', e.x - 9, e.y + 4);
+        } else if (e.type === 'cone') {
+          ctx.fillStyle = '#FF5449';
+          ctx.fillRect(e.x - 10, e.y - 10, 20, 18);
+          ctx.fillStyle = '#F5F3EE';
+          ctx.fillRect(e.x - 7, e.y - 3, 14, 5);
+        } else if (e.type === 'cop') {
+          ctx.fillStyle = '#1B1E23';
+          ctx.fillRect(e.x - 28, e.y - 12, 56, 22);
+          ctx.fillStyle = '#F5F3EE';
+          ctx.fillRect(e.x - 12, e.y - 20, 26, 10);
+          ctx.fillStyle = (Math.floor(Date.now() / 150) % 2 === 0) ? '#FF5449' : '#BDE0FE';
+          ctx.fillRect(e.x - 4, e.y - 24, 10, 4);
+        }
+      }
+
+      function gameLoop() {
+        const car = getCar();
+        if (!state.paused) {
+          const speedPx = (car.speed / 12) * (boostTimer > 0 ? 1.55 : 1);
+          roadOffset += speedPx;
+          if (boostTimer > 0) boostTimer--;
+
+          playerY += (LANES[playerLane] - playerY) * 0.28;
+          spawnTimer++;
+          if (spawnTimer > 36) {
+            spawnTimer = 0;
+            spawnEntity();
+          }
+
+          for (let i = entities.length - 1; i >= 0; i--) {
+            const e = entities[i];
+            e.x -= e.type === 'cop' ? speedPx * 1.18 : speedPx;
+
+            // Collision check with player at x=120
+            if (Math.abs(e.x - 120) < 38 && Math.abs(e.y - playerY) < 22) {
+              if (e.type === 'cash' || e.type === 'briefcase') {
+                const baseAmt = e.type === 'briefcase' ? 250 : 65;
+                const gain = Math.round(baseAmt * car.mult);
+                state.cash += gain;
+                state.collected += gain;
+                popups.push({ x: 130, y: playerY - 24, text: `+${fmt(gain)}`, color: '#A3FF12', life: 32 });
+                renderHUD();
+                renderTrading();
+                renderGarage();
+                renderLifestyle();
+              } else {
+                const fine = Math.min(state.cash, 75);
+                state.cash -= fine;
+                popups.push({ x: 130, y: playerY - 24, text: `-${fmt(fine)} BUST`, color: '#FF5449', life: 36 });
+                addLog(`Clipped a ${e.type === 'cop' ? 'patrol cruiser' : 'cone'} — paid ${fmt(fine)} fine.`);
+                renderHUD();
+              }
+              entities.splice(i, 1);
+              continue;
+            }
+            if (e.x < -60) entities.splice(i, 1);
+          }
+
+          for (let i = popups.length - 1; i >= 0; i--) {
+            popups[i].y -= 1.2;
+            popups[i].life--;
+            if (popups[i].life <= 0) popups.splice(i, 1);
+          }
+        }
+
+        drawSkyline();
+        entities.forEach(drawEntity);
+        drawPlayerCar(120, playerY, car);
+        popups.forEach(p => {
+          ctx.fillStyle = p.color;
+          ctx.font = 'bold 16px "Pixelify Sans", sans-serif';
+          ctx.fillText(p.text, p.x, p.y);
+        });
+
+        requestAnimationFrame(gameLoop);
+      }
+
+      // Controls
+      function moveUp() { if (playerLane > 0) playerLane--; }
+      function moveDown() { if (playerLane < 2) playerLane++; }
+      function triggerBoost() { boostTimer = 75; renderHUD(); }
+
+      document.getElementById('ctrl-up').addEventListener('click', moveUp);
+      document.getElementById('ctrl-down').addEventListener('click', moveDown);
+      document.getElementById('ctrl-boost').addEventListener('click', triggerBoost);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); moveUp(); }
+        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { e.preventDefault(); moveDown(); }
+        if (e.key === ' ') { e.preventDefault(); triggerBoost(); }
+      });
+
+      function togglePause() {
+        state.paused = !state.paused;
+        document.getElementById('pause-overlay').hidden = !state.paused;
+        document.getElementById('pause-icon').textContent = state.paused ? 'play_arrow' : 'pause';
+      }
+
+      document.getElementById('btn-pause').addEventListener('click', togglePause);
+      document.getElementById('btn-resume-overlay').addEventListener('click', togglePause);
+
+      document.getElementById('btn-sell-all').addEventListener('click', () => {
+        let total = 0;
+        state.deals.forEach(d => {
+          if (d.owned > 0) {
+            total += d.owned * d.price;
+            d.owned = 0;
+          }
+        });
+        if (total > 0) {
+          state.cash += total;
+          addLog(`Liquidated entire portfolio for ${fmt(total)}!`);
+          renderAll();
+        }
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        state.cash = 450;
+        state.collected = 0;
+        state.activeCar = 'beater';
+        state.ownedCars = ['beater'];
+        state.deals = INITIAL_DEALS.map(d => ({ ...d }));
+        state.lifestyle = LIFESTYLE.map(l => ({ ...l }));
+        state.paused = false;
+        document.getElementById('pause-overlay').hidden = true;
+        entities = [];
+        addLog('Started a fresh Rookie to Rich run with $450.');
+        renderAll();
+      });
+
+      // 1-second loop for passive income & market countdown
+      setInterval(() => {
+        if (state.paused) return;
+        const passive = getPassivePerSec();
+        if (passive > 0) state.cash += passive;
+
+        state.tickCountdown--;
+        if (state.tickCountdown <= 0) {
+          state.tickCountdown = 6;
+          state.deals.forEach(d => {
+            d.prev = d.price;
+            const swing = 0.78 + Math.random() * 0.46;
+            d.price = Math.max(d.min, Math.min(d.max, Math.round(d.price * swing)));
+          });
+          renderTrading();
+        }
+        document.getElementById('market-tick-timer').textContent = `NEXT PRICE TICK: ${state.tickCountdown}s`;
+        renderHUD();
+      }, 1000);
+
+      // Seed initial entities so the road looks alive immediately
+      entities.push({ x: 340, lane: 1, y: LANES[1], type: 'cash', w: 34, h: 24 });
+      entities.push({ x: 520, lane: 0, y: LANES[0], type: 'briefcase', w: 34, h: 24 });
+      entities.push({ x: 640, lane: 2, y: LANES[2], type: 'cop', w: 34, h: 24 });
+
+      renderAll();
+      requestAnimationFrame(gameLoop);
+    })();
+  </script>
+
+
+</body></html>
